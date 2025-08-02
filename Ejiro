@@ -1,0 +1,306 @@
+local player = game.Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+-- Create main ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "ScriptHubGUI"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Splash Screen Frame
+local splashFrame = Instance.new("Frame")
+splashFrame.Size = UDim2.new(1, 300, 1, 300)
+splashFrame.Position = UDim2.new(0, -150, 0, -150)
+splashFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+splashFrame.BorderSizePixel = 0
+splashFrame.Parent = gui
+
+local splashText = Instance.new("TextLabel")
+splashText.Text = "Nel_Ejiro"
+splashText.Size = UDim2.new(0.9, 0, 0.5, 0)
+splashText.Position = UDim2.new(0.5, 0, 0.4, 0)
+splashText.AnchorPoint = Vector2.new(0.5, 0.5)
+splashText.BackgroundTransparency = 1
+splashText.TextColor3 = Color3.fromRGB(220, 0, 255)
+splashText.Font = Enum.Font.GothamBlack
+splashText.TextSize = 128
+splashText.Parent = splashFrame
+
+local loadingText = Instance.new("TextLabel")
+loadingText.Text = "loading up the buttons and GUI"
+loadingText.Size = UDim2.new(0.6, 0, 0.1, 0)
+loadingText.Position = UDim2.new(0.5, 0, 0.65, 0)
+loadingText.AnchorPoint = Vector2.new(0.5, 0.5)
+loadingText.BackgroundTransparency = 1
+loadingText.TextColor3 = Color3.fromRGB(180, 0, 255)
+loadingText.Font = Enum.Font.Gotham
+loadingText.TextSize = 22
+loadingText.Parent = splashFrame
+
+local stroke = Instance.new("UIStroke")
+stroke.Parent = splashText
+stroke.Color = Color3.fromRGB(220, 0, 255)
+stroke.Thickness = 8
+stroke.Transparency = 0
+
+local tweenInfo = TweenInfo.new(3, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+local tweenStroke = TweenService:Create(stroke, tweenInfo, {Transparency = 0.75})
+local tweenTextColor = TweenService:Create(splashText, tweenInfo, {TextColor3 = Color3.fromRGB(255, 150, 255)})
+tweenStroke:Play()
+tweenTextColor:Play()
+
+-- Toggle Button
+local toggleButton = Instance.new("TextButton")
+toggleButton.Size = UDim2.new(0, 110, 0, 40)
+toggleButton.Position = UDim2.new(1, -20, 0, 10)
+toggleButton.AnchorPoint = Vector2.new(1, 0)
+toggleButton.Text = "Toggle"
+toggleButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+toggleButton.TextColor3 = Color3.new(1, 1, 1)
+toggleButton.Font = Enum.Font.SourceSansBold
+toggleButton.TextSize = 16
+toggleButton.Parent = gui
+Instance.new("UICorner", toggleButton)
+
+-- Ping and FPS Label
+local pingLabel = Instance.new("TextLabel")
+pingLabel.Size = UDim2.new(0, 120, 0, 24)
+pingLabel.Position = UDim2.new(1, -20, 0, 55)
+pingLabel.AnchorPoint = Vector2.new(1, 0)
+pingLabel.BackgroundTransparency = 0.7
+pingLabel.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+pingLabel.TextColor3 = Color3.new(1, 1, 1)
+pingLabel.Font = Enum.Font.SourceSans
+pingLabel.TextSize = 14
+pingLabel.Text = "Ping: -- ms | FPS: --"
+pingLabel.Parent = gui
+Instance.new("UICorner", pingLabel)
+
+-- Main GUI Frame (hidden by default)
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0.9, 0, 0.85, 0)
+mainFrame.Position = UDim2.new(0.05, 0, 0.075, 0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Visible = false
+mainFrame.Parent = gui
+Instance.new("UICorner", mainFrame)
+mainFrame.Active = true
+mainFrame.Draggable = true
+
+-- Owner Label
+local ownerLabel = Instance.new("TextLabel")
+ownerLabel.Size = UDim2.new(0, 300, 0, 30)
+ownerLabel.Position = UDim2.new(0, 10, 0, 5)
+ownerLabel.BackgroundTransparency = 1
+ownerLabel.Text = "Nel_Ejiro"
+ownerLabel.TextColor3 = Color3.new(1, 1, 1)
+ownerLabel.Font = Enum.Font.SourceSansBold
+ownerLabel.TextSize = 20
+ownerLabel.TextXAlignment = Enum.TextXAlignment.Left
+ownerLabel.Parent = mainFrame
+
+-- Credits Label
+local creditsLabel = Instance.new("TextLabel")
+creditsLabel.Size = UDim2.new(1, -20, 0, 40)
+creditsLabel.Position = UDim2.new(0, 10, 0, 40)
+creditsLabel.BackgroundTransparency = 1
+creditsLabel.Text = "Not harmful to reality but stay toon for other scripts "
+creditsLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+creditsLabel.Font = Enum.Font.SourceSans
+creditsLabel.TextSize = 14
+creditsLabel.TextWrapped = true
+creditsLabel.TextXAlignment = Enum.TextXAlignment.Left
+creditsLabel.TextYAlignment = Enum.TextYAlignment.Top
+creditsLabel.Parent = mainFrame
+
+-- Tab Bar
+local tabBar = Instance.new("Frame")
+tabBar.Size = UDim2.new(1, -20, 0, 40)
+tabBar.Position = UDim2.new(0, 10, 0, 85)
+tabBar.BackgroundTransparency = 1
+tabBar.Parent = mainFrame
+
+local tabLayout = Instance.new("UIListLayout")
+tabLayout.FillDirection = Enum.FillDirection.Horizontal
+tabLayout.HorizontalAlignment = Enum.HorizontalAlignment.Left
+tabLayout.SortOrder = Enum.SortOrder.LayoutOrder
+tabLayout.Padding = UDim.new(0, 10)
+tabLayout.Parent = tabBar
+
+-- Sections Container
+local sectionsContainer = Instance.new("Frame")
+sectionsContainer.Size = UDim2.new(1, -20, 1, -130)
+sectionsContainer.Position = UDim2.new(0, 10, 0, 130)
+sectionsContainer.BackgroundTransparency = 1
+sectionsContainer.ClipsDescendants = true
+sectionsContainer.Parent = mainFrame
+
+-- Tab and Section management
+local tabs, sections = {}, {}
+
+local function switchTab(selectedName)
+    for name, btn in pairs(tabs) do
+        local isSelected = (name == selectedName)
+        btn.BackgroundColor3 = isSelected and Color3.fromRGB(180, 0, 255) or Color3.fromRGB(45, 45, 45)
+        btn.TextColor3 = isSelected and Color3.new(1, 1, 1) or Color3.fromRGB(200, 200, 200)
+        sections[name].Visible = isSelected
+    end
+end
+
+local function selectTab(name)
+    switchTab(name)
+end
+
+local function createTab(name)
+    local tabBtn = Instance.new("TextButton")
+    tabBtn.Size = UDim2.new(0, 140, 1, 0)
+    tabBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+    tabBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
+    tabBtn.Font = Enum.Font.SourceSansBold
+    tabBtn.TextSize = 18
+    tabBtn.Text = name
+    tabBtn.Parent = tabBar
+    Instance.new("UICorner", tabBtn)
+
+    local section = Instance.new("ScrollingFrame")
+    section.Size = UDim2.new(1, 0, 1, 0)
+    section.BackgroundTransparency = 1
+    section.ScrollBarThickness = 8
+    section.Visible = false
+    section.Parent = sectionsContainer
+
+    local layout = Instance.new("UIListLayout")
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    layout.Padding = UDim.new(0, 8)
+    layout.Parent = section
+
+    tabs[name] = tabBtn
+    sections[name] = section
+
+    tabBtn.MouseButton1Click:Connect(function()
+        selectTab(name)
+    end)
+    return section
+end
+
+-- Create tabs
+local eggsSection = createTab("Eggs")
+local nelEjiroSection = createTab("Nel_Ejiro")
+
+-- Nel_Ejiro Tab content
+local nelText = Instance.new("TextLabel")
+nelText.Size = UDim2.new(1, -20, 0, 120)
+nelText.Position = UDim2.new(0, 10, 0, 10)
+nelText.BackgroundTransparency = 1
+nelText.TextColor3 = Color3.fromRGB(255, 255, 255)
+nelText.Font = Enum.Font.SourceSansBold
+nelText.TextSize = 18
+nelText.TextWrapped = true
+nelText.Text = [[
+THANK YOU FOR USING THIS SCRIPT
+ITS ONLY FOR ENTERTAINMENT PURPOSES, and also pls follow my script blox acc and stay toon for other scripts
+https://scriptblox.com/u/NEL_Ejiro
+]]
+nelText.Parent = nelEjiroSection
+
+-- Function to create buttons for Eggs tab
+local function createEggButton(buttonName, eggName)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, 0, 0, 44)
+    btn.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+    btn.TextColor3 = Color3.new(1, 1, 1)
+    btn.Font = Enum.Font.SourceSansBold
+    btn.TextSize = 18
+    btn.Text = buttonName
+    btn.Parent = eggsSection
+    Instance.new("UICorner", btn)
+
+    btn.MouseButton1Click:Connect(function()
+        local args = {
+            [1] = eggName;
+        }
+        local repStorage = game:GetService("ReplicatedStorage")
+        pcall(function()
+            repStorage:WaitForChild("Remotes", 9e9):WaitForChild("PurchaseEggFunc", 9e9):InvokeServer(unpack(args))
+            repStorage:WaitForChild("Postie"):WaitForChild("Sent"):FireServer(unpack(args))
+        end)
+    end)
+end
+
+-- Your friend's egg buttons list
+local friendEggs = {
+    {"Sea Monster", "Sea Monster Egg"},
+    {"Wild Shark", "Wild Shark Egg"},
+    {"Dragon", "Dragon Egg"},
+    {"Orchidra", "Orchidra Egg"},
+    {"Venom Dragon", "Venom Dragon Egg"},
+    {"Dreadmaw", "Dreadmaw Egg"},
+}
+
+for _, data in ipairs(friendEggs) do
+    createEggButton(data[1], data[2])
+end
+
+-- Add "Goto Seed Shop" button to Eggs tab
+local gotoSeedShopButton = Instance.new("TextButton")
+gotoSeedShopButton.Size = UDim2.new(1, 0, 0, 44)
+gotoSeedShopButton.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+gotoSeedShopButton.TextColor3 = Color3.new(1, 1, 1)
+gotoSeedShopButton.Font = Enum.Font.SourceSansBold
+gotoSeedShopButton.TextSize = 18
+gotoSeedShopButton.Text = "Goto Seed Shop"
+gotoSeedShopButton.Parent = eggsSection
+Instance.new("UICorner", gotoSeedShopButton)
+
+gotoSeedShopButton.MouseButton1Click:Connect(function()
+    local seedShop = workspace:FindFirstChild("Seed Shop")
+    if seedShop and seedShop:IsA("Model") and seedShop.PrimaryPart then
+        local character = player.Character
+        if character and character:FindFirstChild("HumanoidRootPart") then
+            character.HumanoidRootPart.CFrame = seedShop.PrimaryPart.CFrame + Vector3.new(0, 5, 0)
+        else
+            warn("Character or HumanoidRootPart not found")
+        end
+    else
+        warn("Seed Shop model or PrimaryPart not found in workspace")
+    end
+end)
+
+-- Toggle main GUI visibility
+toggleButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = not mainFrame.Visible
+end)
+
+-- Ping and FPS update
+local lastUpdate = 0
+local frameCount = 0
+
+RunService.RenderStepped:Connect(function(dt)
+    frameCount = frameCount + 1
+    lastUpdate = lastUpdate + dt
+    if lastUpdate >= 1 then
+        local pingValue
+        local success, stats = pcall(function()
+            return game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()
+        end)
+        if success then
+            pingValue = math.floor(stats)
+        else
+            pingValue = "--"
+        end
+        local fps = frameCount
+        pingLabel.Text = ("Ping: %s ms | FPS: %d"):format(pingValue, fps)
+        lastUpdate = 0
+        frameCount = 0
+    end
+end)
+
+-- Remove splash after 5 seconds
+delay(5, function()
+    splashFrame:Destroy()
+end)
+
+-- Select default tab
+selectTab("Eggs")
